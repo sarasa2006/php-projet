@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propriétaire | Statistiques</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/proprietaire.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/logout.css') }}">
+</head>
+<body>
+
+<h1>📊 Tableau de bord - Propriétaire</h1>
+
+<div class="stats">
+    <div class="card pink">
+        <h3>📅 Aujourd'hui</h3>
+        <p>{{ day_orders }} commandes</p>
+        <span>{{ day_income }} DH</span>
+    </div>
+
+    <div class="card purple">
+        <h3>📆 Cette semaine</h3>
+        <p>{{ week_orders }} commandes</p>
+        <span>{{ week_income }} DH</span>
+    </div>
+
+    <div class="card blue">
+        <h3>📈 Ce mois</h3>
+        <p>{{ month_orders }} commandes</p>
+        <span>{{ month_income }} DH</span>
+    </div>
+</div>
+
+{% if bestPlat %}
+    <p><strong>🏆 Plat le plus vendu:</strong> {{ bestPlat.nom }}</p>
+    <p><strong>Nombre de commandes:</strong> {{ bestPlat.total }}</p>
+{% else %}
+    <p>Aucune commande pour le moment</p>
+{% endif %}
+
+<div class="logout-container">
+    <a href="{{ path('logout') }}" class="logout-btn">
+        Déconnexion
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin | Yumi{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons (using a CDN for brevity, e.g. RemixIcon or FontAwesome via CDN if allowed, otherwise just emojis for now to be safe) -->
+    
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Yumi<span class="highlight">.</span></h2>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="{{ path('admin') }}" class="nav-item {% if app.current_route == 'admin' %}active{% endif %}">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a href="{{ path('admin_menu') }}" class="nav-item {% if 'admin_menu' in app.current_route %}active{% endif %}">
+                <span class="icon">🍽️</span> Menus
+            </a>
+            <a href="{{ path('admin_tables') }}" class="nav-item {% if 'admin_tables' in app.current_route %}active{% endif %}">
+                <span class="icon">🪑</span> Tables
+            </a>
+            <a href="{{ path('admin_commandes') }}" class="nav-item {% if 'admin_commandes' in app.current_route %}active{% endif %}">
+                <span class="icon">📦</span> Commandes
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{{ path('logout') }}" class="logout-btn">
+                <span class="icon">🚪</span> Déconnexion
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-title">
+                <h1>{% block header_title %}Tableau de bord{% endblock %}</h1>
+            </div>
+            <div class="user-info">
+                <span>Admin User</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <div class="content-body">
+            {% block body %}{% endblock %}
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

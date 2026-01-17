@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serveur | Yumi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/serveur.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/logout.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <h1>☕ Espace Serveur</h1>
+</header>
+
+<div class="home-buttons">
+    <a href="{{ path('serveur_menu') }}" class="big-card">
+        🍽️
+        <span>Menu</span>
+    </a>
+
+    <a href="{{ path('serveur_commande') }}" class="big-card">
+        📝
+        <span>Nouvelle commande</span>
+    </a>
+
+    <a href="{{ path('serveur_table') }}" class="big-card">
+        📋
+        <span>Tables</span>
+    </a>
+</div>
+
+<div class="logout-container">
+    <a href="{{ path('logout') }}" class="logout-btn">
+        Déconnexion
+    </a>
+</div>
+
+</body>
+</html>

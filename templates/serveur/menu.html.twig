@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Serveur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/serveur.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/logout.css') }}">
+</head>
+<body>
+
+<h2>🍽️ Menu du restaurant</h2>
+
+<div class="grid">
+    {% for plat in menus %}
+        <div class="card">
+            {% if plat.photo %}
+                <img src="{{ asset('uploads/' ~ plat.photo) }}" alt="{{ plat.nom }}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 15px;">
+            {% endif %}
+            <h3>{{ plat.nom }}</h3>
+            <p>{{ plat.categorie }}</p>
+            <strong>{{ plat.prix }} DH</strong>
+        </div>
+    {% else %}
+        <p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Aucun plat disponible</p>
+    {% endfor %}
+</div>
+
+<a class="back" href="{{ path('serveur') }}">⬅ Retour</a>
+
+<div class="logout-container">
+    <a href="{{ path('logout') }}" class="logout-btn">
+        Déconnexion
+    </a>
+</div>
+
+</body>
+</html>

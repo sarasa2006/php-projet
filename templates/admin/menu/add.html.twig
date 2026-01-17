@@ -1,0 +1,35 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Ajouter un Menu | Admin{% endblock %}
+{% block header_title %}Ajouter un nouveau plat{% endblock %}
+
+{% block body %}
+    <div class="card" style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: var(--shadow-sm);">
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label class="form-label">Nom du plat</label>
+                <input type="text" name="nom" class="form-control" placeholder="Ex: Risotto aux champignons" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Prix (DH)</label>
+                <input type="number" step="0.1" name="prix" class="form-control" placeholder="0.00" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Catégorie</label>
+                <input type="text" name="categorie" class="form-control" placeholder="Ex: Entrée, Plat, Dessert" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Photo (Optionnel)</label>
+                <input type="file" name="photo" class="form-control" accept="image/*">
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a href="{{ path('admin_menu') }}" class="btn" style="background: #e5e7eb;">Annuler</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

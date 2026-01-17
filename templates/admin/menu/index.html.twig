@@ -1,0 +1,63 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Menus | Admin{% endblock %}
+{% block header_title %}Gestion des Menus{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+        <a href="{{ path('admin_menu_add') }}" class="btn btn-primary">
+            + Nouveau Menu
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success" style="padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 4px; background-color: #dff0d8; border-color: #d6e9c6; color: #3c763d;">
+            ✅ {{ message }}
+        </div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger" style="padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 4px; background-color: #f2dede; border-color: #ebccd1; color: #a94442;">
+            ❌ {{ message }}
+        </div>
+    {% endfor %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Nom</th>
+                    <th>Catégorie</th>
+                    <th>Prix</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for menu in menus %}
+                    <tr>
+                        <td style="width: 80px;">
+                            {% if menu.photo %}
+                                <img src="{{ asset('uploads/' ~ menu.photo) }}" alt="{{ menu.nom }}" class="img-thumbnail">
+                            {% else %}
+                                <span class="badge badge-warning">No Image</span>
+                            {% endif %}
+                        </td>
+                        <td><strong>{{ menu.nom }}</strong></td>
+                        <td>{{ menu.categorie }}</td>
+                        <td style="font-weight: bold; color: var(--primary-color);">{{ menu.prix }} DH</td>
+                        <td>
+                            <a href="{{ path('admin_menu_edit', {'id': menu.id}) }}" class="btn btn-sm btn-edit">Éditer</a>
+                            <a href="{{ path('admin_menu_delete', {'id': menu.id}) }}" class="btn btn-sm btn-delete">Supprimer</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center" style="padding: 30px; text-align: center; color: var(--text-muted);">
+                            Aucun menu trouvé.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Commandes | Admin{% endblock %}
+{% block header_title %}Suivi des Commandes{% endblock %}
+
+{% block body %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Commande</th>
+                    <th>Table</th>
+                    <th>Montant Total</th>
+                    <th>État</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for commande in commandes %}
+                    <tr>
+                        <td>#{{ commande.id }}</td>
+                        <td>Table {{ commande.tableRestaurant.numero ?? '—' }}</td>
+                        <td style="font-weight: bold;">{{ commande.total }} DH</td>
+                        <td>
+                            {% set status = commande.statut|lower %}
+                            {% if status == 'en_cours' %}
+                                <span class="badge badge-warning">En cours</span>
+                            {% elseif status == 'terminee' or status == 'payee' %}
+                                <span class="badge badge-success">Terminée</span>
+                            {% else %}
+                                <span class="badge">{{ commande.statut }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 30px; color: var(--text-muted);">
+                            Aucune commande pour le moment.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Dashboard | Admin{% endblock %}
+
+{% block header_title %}Vue d'ensemble{% endblock %}
+
+{% block body %}
+    <div class="stat-grid">
+        <div class="stat-card">
+            <h3>Total Menus</h3>
+            <div class="value">{{ menuCount }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Total Tables</h3>
+            <div class="value">{{ tableCount }}</div>
+        </div>
+        <div class="stat-card">
+            <h3>Total Commandes</h3>
+            <div class="value">{{ commandeCount }}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Bienvenue dans l'interface d'administration</h3>
+        <p>Utilisez la barre latérale pour gérer les menus, les tables et les commandes.</p>
+    </div>
+{% endblock %}

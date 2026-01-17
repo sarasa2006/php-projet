@@ -1,0 +1,39 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Tables | Admin{% endblock %}
+{% block header_title %}Gestion des Tables{% endblock %}
+
+{% block body %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Numéro de Table</th>
+                    <th>État Actuel</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for table in tables %}
+                    <tr>
+                        <td>
+                            <span style="font-weight: bold; font-size: 1.1em;">Table #{{ table.numero }}</span>
+                        </td>
+                        <td>
+                            {% if table.etat == 'occupée' %}
+                                <span class="badge badge-danger">Occupée</span>
+                            {% else %}
+                                <span class="badge badge-success">Libre</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="2" style="text-align: center; padding: 30px; color: var(--text-muted);">
+                            Aucune table enregistrée.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

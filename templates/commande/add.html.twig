@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle Commande | Yumi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/serveur.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/logout.css') }}">
+</head>
+<body>
+
+<h2>📝 Nouvelle commande</h2>
+
+<form class="form-card" method="post">
+    <input type="text" name="client_nom" placeholder="Nom du client" required>
+    <input type="number" name="table_numero" placeholder="Numéro de table" required>
+
+    <select name="plat_id" required>
+        <option value="">-- Choisir un plat --</option>
+        <!-- Les options seront ajoutées dynamiquement -->
+    </select>
+
+    <button type="button" style="background: linear-gradient(135deg, #c084fc 0%, #a78bfa 100%);">➕ Ajouter un plat</button>
+    <button type="submit">✅ Valider la commande</button>
+</form>
+
+<a class="back" href="{{ path('commande_index') }}">⬅ Retour au menu</a>
+
+<div class="logout-container">
+    <a href="{{ path('logout') }}" class="logout-btn">
+        Déconnexion
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root {
+    --primary-color: #ec4899;
+    --accent-purple: #c084fc;
+    --background-color: #fdf2f8;
+    --text-color: #831843;
+    --font-family: 'Inter', sans-serif;
+    --shadow-md: 0 8px 16px -2px rgba(236, 72, 153, 0.15);
+    --border-radius: 16px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 40px 20px;
+    padding-bottom: 100px;
+    /* Space for logout button */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+p {
+    font-size: 1.2rem;
+    text-align: center;
+    max-width: 600px;
+    background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    border: 3px solid #fbcfe8;
+    box-shadow: var(--shadow-md);
+}

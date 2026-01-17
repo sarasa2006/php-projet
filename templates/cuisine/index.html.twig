@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuisine | Yumi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/cuisine.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/logout.css') }}">
+</head>
+<body>
+
+<h1>👨‍🍳 Espace Cuisine</h1>
+
+<div class="grid">
+    {% for commande in commandes %}
+        {% set borderColor = '#e5e7eb' %}
+        {% if commande.statut == 'en_prepa' %}
+            {% set borderColor = '#3b82f6' %} {# Blue #}
+        {% elseif commande.statut == 'prete' %}
+            {% set borderColor = '#10b981' %} {# Green #}
+        {% else %}
+            {% set borderColor = '#f59e0b' %} {# Orange/Yellow for en_cours #}
+        {% endif %}
+
+        <div class="card" style="border-left: 5px solid {{ borderColor }};">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3>Table {{ commande.tableRestaurant.numero }}</h3>
+                <span class="badge" style="background-color: {{ borderColor }}20; color: {{ borderColor }}; padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8em;">
+                    {% if commande.statut == 'en_cours' %}En attente{% endif %}
+                    {% if commande.statut == 'en_prepa' %}En préparation{% endif %}
+                    {% if commande.statut == 'prete' %}Prête{% endif %}
+                </span>
+            </div>
+
+            <div class="order-items">
+                {% for plat in commande.commandePlats %}
+                    <div class="order-item" style="margin-bottom: 8px;">
+                        <span style="font-weight: bold; color: #d97706;">{{ plat.quantite }}x</span> 
+                        {{ plat.menu.nom }}
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; display: flex; justify-content: flex-end; align-items: center;">
+                <div class="actions">
+                    {% if commande.statut == 'en_cours' %}
+                        <a href="{{ path('cuisine_update_statut', {'id': commande.id, 'etat': 'en_prepa'}) }}" class="btn" style="background-color: #3b82f6; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9em;">👨‍🍳 Préparer</a>
+                    {% elseif commande.statut == 'en_prepa' %}
+                        <a href="{{ path('cuisine_update_statut', {'id': commande.id, 'etat': 'prete'}) }}" class="btn" style="background-color: #10b981; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-size: 0.9em;">✅ Prête</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Aucune commande en cours pour le moment</p>
+    {% endfor %}
+</div>
+
+<div class="logout-container">
+    <a href="{{ path('logout') }}" class="logout-btn">
+        Déconnexion
+    </a>
+</div>
+
+</body>
+</html>

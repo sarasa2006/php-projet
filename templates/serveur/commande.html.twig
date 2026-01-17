@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle Commande | Serveur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/serveur.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/logout.css') }}">
+</head>
+<body>
+
+<h2>📝 Nouvelle commande</h2>
+
+{% for message in app.flashes('success') %}
+    <div style="background-color: #d1fae5; color: #065f46; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; text-align: center; border: 1px solid #10b981;">
+        ✅ {{ message }}
+    </div>
+{% endfor %}
+{% for message in app.flashes('error') %}
+    <div style="background-color: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem; text-align: center; border: 1px solid #ef4444;">
+        ❌ {{ message }}
+    </div>
+{% endfor %}
+
+<div class="commande-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    
+    <!-- Left Column: Add Item Form -->
+    <div class="form-section">
+        <form class="form-card" method="post" style="align-items: center; text-align: center;">
+            <div class="form-group" style="width: 100%;">
+                <label>Numéro de Table</label>
+                <input type="text" name="table_numero" placeholder="Numéro de table" value="{{ tableNumero }}" required style="width: 100%; text-align: center;">
+            </div>
+            
+            <div class="form-group" style="width: 100%;">
+                <label>Choisir un plat</label>
+                <select name="menu_id" required style="width: 100%; text-align: center;">
+                    <option value="">-- Sélectionner un plat --</option>
+                    {% for plat in menus %}
+                        <option value="{{ plat.id }}">{{ plat.nom }} - {{ plat.prix }} DH</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group" style="width: 100%;">
+                <label>Quantité</label>
+                <input type="number" name="quantite" placeholder="Quantité" min="1" value="1" required style="width: 100%; text-align: center;">
+            </div>
+            
+            <button type="submit" class="btn-add">✨ Ajouter à la commande</button>
+        </form>
+    </div>
+
+    <!-- Right Column: Cart Display -->
+    <div class="cart-section">
+        <h3>🛒 Commande en cours (Table {{ tableNumero }})</h3>
+        
+        {% if cartItems|length > 0 %}
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Plat</th>
+                        <th>Qté</th>
+                        <th>Prix</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cartItems %}
+                        <tr>
+                            <td>{{ item.menu.nom }}</td>
+                            <td>{{ item.quantite }}</td>
+                            <td>{{ item.total }} DH</td>
+                            <td>
+                                <a href="{{ path('serveur_panier_remove', {'id': item.menu.id}) }}" class="btn-remove">❌</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2"><strong>Total</strong></td>
+                        <td colspan="2"><strong>{{ cartTotal }} DH</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <div class="cart-actions" style="margin-top: 20px;">
+                <a href="{{ path('serveur_commande_valider') }}" class="btn-validate" style="background: #10b981; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; display: block; text-align: center;">
+                    ✅ Valider la commande
+                </a>
+            </div>
+        {% else %}
+            <p class="empty-cart">Le panier est vide</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<a class="back" href="{{ path('serveur') }}" style="display: inline-block; margin-top: 20px;">⬅ Retour</a>
+
+<div class="logout-container">
+    <a href="{{ path('logout') }}" class="logout-btn">
+        Déconnexion
+    </a>
+</div>
+
+</body>
+</html>

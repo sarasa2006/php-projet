@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tables | Serveur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/serveur.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/logout.css') }}">
+</head>
+<body>
+
+<h2>📋 État des Tables</h2>
+
+{% for message in app.flashes('success') %}
+    <div style="max-width: 1200px; margin: 0 auto 20px; background-color: #d1fae5; color: #065f46; padding: 1rem; border-radius: 0.5rem; text-align: center; border: 1px solid #10b981;">
+        ✅ {{ message }}
+    </div>
+{% endfor %}
+
+<div class="grid">
+    {% for item in tablesData %}
+        {% set table = item.entity %}
+        <div class="card">
+            <h3>Table {{ table.numero }}</h3>
+            <p>
+                {% if table.etat == 'occupée' %}
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <span style="display: inline-block; padding: 6px 12px; background: #fce7f3; color: #db2777; border-radius: 20px; font-weight: 700; border: 2px solid #f9a8d4;">🔴 Occupée</span>
+                        
+                        {# Badge Status Commande #}
+                        {% if item.statutCommande == 'en_cours' %}
+                            <span class="badge" style="background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; padding: 4px 8px; border-radius: 8px; font-size: 0.8em;">🕒 En attente</span>
+                        {% elseif item.statutCommande == 'en_prepa' %}
+                            <span class="badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; padding: 4px 8px; border-radius: 8px; font-size: 0.8em;">👨‍🍳 En prépa</span>
+                        {% elseif item.statutCommande == 'prete' %}
+                            <span class="badge" style="background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; padding: 4px 8px; border-radius: 8px; font-size: 0.8em; animation: pulse 2s infinite;">✅ Prête !</span>
+                        {% endif %}
+                    </div>
+
+                    <div style="margin-top: 15px; font-weight: bold; color: #db2777;">
+                        Total commande: {{ item.total }} DH
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <a href="{{ path('serveur_table_liberer', {'id': table.id}) }}" style="background: #ef4444; color: white; padding: 5px 15px; border-radius: 5px; text-decoration: none; font-size: 0.9em;">
+                            Libérer la table
+                        </a>
+                    </div>
+                {% else %}
+                    <span style="display: inline-block; padding: 6px 12px; background: #e9d5ff; color: #7c3aed; border-radius: 20px; font-weight: 700; border: 2px solid #c084fc;">🟢 Libre</span>
+                    <div style="margin-top: 15px; color: #6b7280; font-size: 0.9em;">
+                        Disponible
+                    </div>
+                {% endif %}
+            </p>
+        </div>
+    {% else %}
+        <p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Aucune table enregistrée</p>
+    {% endfor %}
+</div>
+
+<a class="back" href="{{ path('serveur') }}">⬅ Retour</a>
+
+<div class="logout-container">
+    <a href="{{ path('logout') }}" class="logout-btn">
+        Déconnexion
+    </a>
+</div>
+
+</body>
+</html>

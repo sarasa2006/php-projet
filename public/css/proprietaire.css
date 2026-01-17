@@ -1,0 +1,138 @@
+:root {
+    --primary-color: #ec4899;
+    --accent-purple: #c084fc;
+    --accent-blue: #60a5fa;
+    --background-color: #fdf2f8;
+    --text-color: #831843;
+    --text-muted: #9d174d;
+    --font-family: 'Inter', sans-serif;
+    --shadow-sm: 0 2px 8px 0 rgba(236, 72, 153, 0.1);
+    --shadow-md: 0 8px 16px -2px rgba(236, 72, 153, 0.15);
+    --border-radius: 16px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 40px 20px;
+    padding-bottom: 100px;
+    /* Space for logout button */
+    position: relative;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.card {
+    background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    border: 3px solid;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.card.pink {
+    border-color: #f9a8d4;
+    background: linear-gradient(135deg, #ffffff 0%, #fce7f3 100%);
+}
+
+.card.purple {
+    border-color: #c084fc;
+    background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%);
+}
+
+.card.blue {
+    border-color: #93c5fd;
+    background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(236, 72, 153, 0.25);
+}
+
+.card h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.card p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.card span {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+
+/* Best Plat Section */
+body>p {
+    text-align: center;
+    max-width: 800px;
+    margin: 20px auto;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
+    padding: 20px 30px;
+    border-radius: var(--border-radius);
+    border: 2px solid #fbcfe8;
+    box-shadow: var(--shadow-sm);
+}
+
+body>p strong {
+    color: var(--primary-color);
+}
+
+/* Logout Button */
+.logout-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.logout-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ec4899 0%, #c084fc 100%);
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+}

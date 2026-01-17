@@ -1,0 +1,26 @@
+/* GLOBAL LOGOUT BUTTON STYLES - Applied to all pages */
+.logout-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+}
+
+.logout-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #ec4899 0%, #c084fc 100%);
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4);
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.5);
+}
